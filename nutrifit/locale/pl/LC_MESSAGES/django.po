@@ -1,0 +1,57 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-04 14:08+01:00\n"
+"PO-Revision-Date: 2024-11-04 14:08+01:00\n"
+"Last-Translator: Your Name <email@example.com>\n"
+"Language-Team: \n"
+"Language: pl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Dziennik Dnia"
+msgstr "Dziennik Dnia"
+
+msgid "Logout"
+msgstr "Wyloguj"
+
+msgid "Tygodniowe Podsumowanie"
+msgstr "Tygodniowe Podsumowanie"
+
+msgid "Miesięczne Podsumowanie"
+msgstr "Miesięczne Podsumowanie"
+
+msgid "Dodaj Produkt"
+msgstr "Dodaj Produkt"
+
+msgid "Dodaj Konsumpcję"
+msgstr "Dodaj Konsumpcję"
+
+msgid "Product"
+msgstr "Produkt"
+
+msgid "Ilość (g)"
+msgstr "Ilość (g)"
+
+msgid "Kalorie"
+msgstr "Kalorie"
+
+msgid "Białko (g)"
+msgstr "Białko (g)"
+
+msgid "Węglowodany (g)"
+msgstr "Węglowodany (g)"
+
+msgid "FatsTłuszcze (g)"
+msgstr "Tłuszcze (g)"
+
+msgid "Edytuj"
+msgstr "Edytuj"
+
+msgid "Usuń"
+msgstr "Usuń"
+
+msgid "Dodaj Ponownie"
+msgstr "Dodaj Ponownie"

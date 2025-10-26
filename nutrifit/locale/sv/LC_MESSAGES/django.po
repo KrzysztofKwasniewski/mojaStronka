@@ -1,0 +1,107 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2024-11-04 14:08+01:00\n"
+"PO-Revision-Date: 2024-11-04 14:08+01:00\n"
+"Last-Translator: Your Name <email@example.com>\n"
+"Language-Team: \n"
+"Language: sv\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Dziennik Dnia"
+msgstr "Dagens tidskrift"
+
+msgid "Logout"
+msgstr "Utloggning"
+
+msgid "Tygodniowe Podsumowanie"
+msgstr "Veckosammanfattning"
+
+msgid "Miesięczne Podsumowanie"
+msgstr "Månadsöversikt"
+
+msgid "Dodaj Produkt"
+msgstr "Lägg till produkt"
+
+msgid "Dodaj Konsumpcję"
+msgstr "Lägg till förbrukning"
+
+msgid "Produkt"
+msgstr "Produkt"
+
+msgid "Ilość (g)"
+msgstr "Kvantitet (g)"
+
+
+msgid "Białko (g)"
+msgstr "Protein (g)"
+
+msgid "Węglowodany (g)"
+msgstr "Kolhydrater (g)"
+
+msgid "Tłuszcze (g)"
+msgstr "Fetter (g)"
+
+msgid "Edytuj"
+msgstr "Redigera"
+
+msgid "Usuń"
+msgstr "Radera"
+
+msgid "Dodaj Ponownie"
+msgstr "Lägg till igen"
+
+msgid "Podsumowanie"
+msgstr "Sammanfattning"
+
+msgid "Przekroczono maksymalną ilość kalorii na dziś!"
+msgstr "Överskred det maximala antalet kalorier för idag!"
+
+msgid "Data"
+msgstr "Datum"
+
+msgid "Zjedzone Kalorie"
+msgstr "Kalorier ätit"
+
+msgid "Maks. Kalorie na Dzień"
+msgstr "Max kalorier per dag"
+
+msgid "Wynik dzienny"
+msgstr "Dagligt resultat"
+
+msgid "Ilosc zjedzone kalorie w calym tygodniu"
+msgstr "Mängd kalorier som äts under veckan"
+
+msgid "Zaplanowana ilosc kalorii w tym tygodznieu"
+msgstr "Planerad mängd kalorier denna vecka"
+
+msgid "Wynik ogolnny tygodniowy"
+msgstr "Totalt veckoresultat"
+
+msgid "Przekroczono maksymalną ilość kalorii w tym tygodniu!!!"
+msgstr "Maximalt kaloriintag överskrids denna vecka!!!"
+
+msgid "Zaplanuj Tygodniowe Zapotrzebowanie"
+msgstr "Planera din veckovisa efterfrågan"
+
+
+msgid "Dodaj"
+msgstr "Add"
+
+msgid "Nazwa"
+msgstr "Namn" 
+
+msgid "Kalorie" 
+msgstr "Kalorier" 
+
+msgid "Białko" 
+msgstr "Protein" 
+
+msgid "Węglowodany" 
+msgstr "Kolhydrater" 
+
+msgid "Tłuszcze" 
+msgstr "Fett"

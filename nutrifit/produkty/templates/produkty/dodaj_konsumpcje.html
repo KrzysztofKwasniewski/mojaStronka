@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="card mt-5">
+    <div class="card-header">
+        <h2>Dodaj Konsumpcję</h2>
+    </div>
+    <div class="card-body">
+        <form method="get" action="{% url 'dodaj_konsumpcje' %}">
+            <div class="form-group">
+                <label for="wyszukiwane_slowo">Wyszukaj produkt</label>
+                <input type="text" class="form-control" id="wyszukiwane_slowo" name="wyszukiwane_slowo" value="{{ form.wyszukiwane_slowo.value }}">
+            </div>
+            <button type="submit" class="btn btn-secondary">Szukaj</button>
+        </form>
+        <form method="post">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Dodaj</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

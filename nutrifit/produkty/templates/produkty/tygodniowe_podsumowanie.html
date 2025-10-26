@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1>{% trans "Tygodniowe Podsumowanie" %}</h1>
+<p>
+    <a href="{% url 'zaplanuj_tydzien' %}" class="btn btn-primary">{% trans "Zaplanuj Tygodniowe Zapotrzebowanie" %}</a>
+</p>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>{% trans "Data" %}</th>
+            <th>{% trans "Zjedzone Kalorie" %}</th>
+            <th>{% trans "Maks. Kalorie na Dzień" %}</th>
+            <th>{% trans "Wynik dzienny" %}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in podsumowanie %}
+        <tr>
+            <td>{{ item.data }}</td>
+            <td>{{ item.total_kalorie|floatformat:2 }}</td>
+            <td>{{ item.maks_kalorie_dzien|floatformat:2 }}</td>
+            <td>
+            {% if item.wynik_dzien < item.total_kalorie %}
+                {{ item.wynik_dzien|floatformat:3 }}
+            {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+<h3>{% trans "Podsumowanie" %}</h3>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>{% trans "Ilosc zjedzone kalorie w calym tygodniu" %}</th>
+            <th>{% trans "Zaplanowana ilosc kalorii w tym tygodznieu" %} </th>
+            <th> {% trans "Wynik ogolnny tygodniowy" %} </th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item2 in podsumowanie %}
+        <tr>
+            {% if item2.zjedzone_tygodniowo or item2.zaplanowane_kalorie_na_tydzien or item2.bilans_ogolny %}
+                <td> {{ item2.zjedzone_tygodniowo|floatformat:2 }}</td>
+                <td> {{ item2.zaplanowane_kalorie_na_tydzien|floatformat:2 }}</td>
+                <td> {{ item2.bilans_ogolny|floatformat:2 }}</td>
+                {% if item2.bilans_ogolny < 0 %}
+                    <div class="alert alert-danger">
+                        {% trans "Przekroczono maksymalną ilość kalorii w tym tygodniu!!! " %}
+                    </div>
+                {% endif %}
+            {% endif %}
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% endblock %}

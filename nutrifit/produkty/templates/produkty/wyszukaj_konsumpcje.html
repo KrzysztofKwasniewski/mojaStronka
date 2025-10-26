@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<div class="card mt-5">
+    <div class="card-header">
+        <h2>Wyszukaj Konsumpcję</h2>
+    </div>
+    <div class="card-body">
+        <form method="get">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="btn btn-primary">Szukaj</button>
+        </form>
+
+        {% if zapytanie %}
+            <h3>Wyniki dla: "{{ zapytanie }}"</h3>
+            <ul>
+                {% for konsumpcja in wyniki %}
+                    <li>{{ konsumpcja.produkt.nazwa }} - {{ konsumpcja.ilosc_gramow }}g</li>
+                {% empty %}
+                    <li>Brak wyników</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

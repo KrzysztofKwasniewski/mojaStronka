@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+
+<h1 class="mt-5"> {% trans "Dziennik Dnia" %} {{ dzien.data }}</h1>
+<p>
+    <a href="{% url 'tygodniowe_podsumowanie' %}" class="btn btn-primary"> {% trans "Tygodniowe Podsumowanie" %}</a>
+</p>
+<p>
+    <a href="{% url 'dodaj_produkt' %}" class="btn btn-success"> {% trans "Dodaj Produkt" %}</a>
+    <a href="{% url 'dodaj_konsumpcje' %}" class="btn btn-success"> {% trans "Dodaj Konsumpcję" %}</a>
+</p>
+
+{% if dzien %} 
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th> {% trans "Produkt" %}</th>
+                <th> {% trans "Ilość (g)" %}</th>
+                <th> {% trans "Kalorie" %}</th>
+                <th> {% trans "Białko (g)" %}</th>
+                <th> {% trans "Węglowodany (g)" %}</th>
+                <th> {% trans "Tłuszcze (g)" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for konsumpcja in dzien.konsumpcja_set.all %}
+            <tr>
+                <td>{{ konsumpcja.produkt.nazwa }}</td>
+                <td>{{ konsumpcja.ilosc_gramow|floatformat:2 }}</td>
+                <td>{{ konsumpcja.kalorie_obliczone|floatformat:2 }}</td>
+                <td>{{ konsumpcja.bialko_obliczone|floatformat:2  }}</td>
+                <td>{{ konsumpcja.weglowodany_obliczone|floatformat:2  }}</td>
+                <td>{{ konsumpcja.tluszcze_obliczone|floatformat:2  }}</td>
+                <td>
+                    <a href="{% url 'edytuj_konsumpcje' konsumpcja.id %}" class="btn btn-secondary btn-sm"> {% trans "Edytuj" %}</a>
+                    <a href="{% url 'usun_konsumpcje' konsumpcja.id %}" class="btn btn-danger btn-sm"> {% trans "Usuń" %}</a>
+                    <a href="{% url 'dodaj_ponownie' konsumpcja.id %}" class="btn btn-primary btn-sm">{% trans "Dodaj Ponownie" %}</a>
+                
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <h3>{% trans "Podsumowanie" %}:  {{ dzien.data }}</p></h3>
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>{% trans "Kalorie" %}</th>
+                <th>{% trans "Białko (g)" %}</th>
+                <th>{% trans "Węglowodany (g)" %}</th>
+                <th>{% trans "Tłuszcze (g)" %}</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>{{ total_kalorie|floatformat:1  }}</td>
+                <td>{{ total_bialko|floatformat:2  }}</td>
+                <td>{{ total_weglowodany|floatformat:2  }}</td>
+                <td>{{ total_tluszcze|floatformat:2  }}</td>
+            </tr>
+        </tbody>
+    </table>
+    {% if przekroczone_dzien %}
+        <div class="alert alert-danger">
+            Przekroczono maksymalną ilość kalorii na dziś!
+        </div>
+    {% endif %}
+    
+    
+    <canvas id="nutrientChart" width="400" height="200"></canvas>
+    <script>
+        const ctx = document.getElementById('nutrientChart').getContext('2d');
+        const nutrientChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Kalorie', 'Białko (g)', 'Węglowodany (g)', 'Tłuszcze (g)'],
+                datasets: [{
+                    label: 'Spożycie',
+                    data: [{{ total_kalorie }}, {{ total_bialko }}, {{ total_weglowodany }}, {{ total_tluszcze }}],
+                    backgroundColor: [
+                        'rgba(255, 99, 132, 0.2)',
+                        'rgba(54, 162, 235, 0.2)',
+                        'rgba(255, 206, 86, 0.2)',
+                        'rgba(75, 192, 192, 0.2)'
+                    ],
+                    borderColor: [
+                        'rgba(255, 99, 132, 1)',
+                        'rgba(54, 162, 235, 1)',
+                        'rgba(255, 206, 86, 1)',
+                        'rgba(75, 192, 192, 1)'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                scales: {
+                    y: {
+                        beginAtZero: true
+                    }
+                }
+            }
+        });
+    </script>
+{% else %}
+    <p>Brak wpisów na dziś.</p>
+{% endif %}
+{% endblock %}

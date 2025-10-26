@@ -1,0 +1,27 @@
+version: "3"
+
+services:
+  db:
+    image: postgres
+    environment:
+      POSTGRES_PASSWORD: password
+    expose:
+      - "5433"
+    ports:
+      - "5433"  # Dodaj port, aby upewnić się, że PostgreSQL jest dostępny lokalnie
+    volumes:
+      - ./data/db:/var/lib/posrgresql/data
+
+  web:
+    build: .
+    command: ["./wait-for-it.sh", "db:5432", "--", "sh", "-c", "python manage.py migrate && python manage.py collectstatic --noinput && python manage.py runserver 0.0.0.0:8000"]
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      POSTGRES_DB: nutrifit
+      POSTGRES_USER: nutrifituser
+      POSTGRES_PASSWORD: password
+    depends_on:
+      - db

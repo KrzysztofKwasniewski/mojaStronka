@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% block content %}
+<h1>Miesięczne Podsumowanie</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Data</th>
+            <th>Zjedzone Kalorie</th>
+            <th>Maks. Kalorie dzien</th>
+            <th>Maks. Kalorie tydzien</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in podsumowanie %}
+        <tr>
+            <td>{{ item.data }}</td>
+            <td>{{ item.total_kalorie }}</td>
+            <td>{{ item.maks_kalorie_dzien }}</td>
+            <td>{{ item.maks_kalorie_tydzien }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
